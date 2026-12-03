@@ -1,6 +1,9 @@
-#include "CardDataGenerator.hpp"
-// TODO - add logic for no red face cards
-void CardDataGenerator::GenerateDeck(std::vector<Card>& deck)
+#include "CardUtilities.hpp"
+
+#include <algorithm>
+#include <random>
+
+void CardUtilities::GenerateDeck(std::vector<Card>& deck)
 {
     deck.clear();
     for (Suit suit : allSuits()) 
@@ -24,6 +27,13 @@ void CardDataGenerator::GenerateDeck(std::vector<Card>& deck)
             }
         }
     }
-    return;
 }
+
+void CardUtilities::ShuffleDeck(std::vector<Card>& deck)
+{
+    static std::mt19937 rng{ std::random_device{}() };
+    std::ranges::shuffle(deck, rng);
+}
+
+
 

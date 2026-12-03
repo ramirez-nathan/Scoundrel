@@ -10,7 +10,7 @@
     <ClInclude Include="Headers.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CardDataGenerator.hpp">
+    <ClInclude Include="CardUtilities.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -26,7 +26,7 @@
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CardDataGenerator.cpp">
+    <ClCompile Include="CardUtilities.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
