@@ -34,10 +34,9 @@ void CardUtilities::ShuffleDeck(std::vector<Card>& deck)
     static std::mt19937 rng{ std::random_device{}() };
     std::ranges::shuffle(deck, rng);
 }
-
-Card CardUtilities::DrawCard(std::vector<Card>& deck)
+// TODO: Implement me 
+/*
+void CardUtilities::TransferFrontCard(std::vector<Card>& source, std::vector<Card>& destination)
 {
-    return;
 }
-
-
+*/
