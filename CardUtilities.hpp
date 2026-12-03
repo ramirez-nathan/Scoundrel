@@ -10,6 +10,7 @@ class CardUtilities
 public :
 	static void GenerateDeck(std::vector<Card>& deck);
 	static void ShuffleDeck(std::vector<Card>& deck);
+	static Card DrawCard(std::vector<Card>& deck);
 	static constexpr std::array<Suit, 4> allSuits()
 	{
 		return 

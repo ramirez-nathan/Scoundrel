@@ -35,5 +35,9 @@ void CardUtilities::ShuffleDeck(std::vector<Card>& deck)
     std::ranges::shuffle(deck, rng);
 }
 
+Card CardUtilities::DrawCard(std::vector<Card>& deck)
+{
+    return;
+}
 
 
