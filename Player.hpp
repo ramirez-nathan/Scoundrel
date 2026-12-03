@@ -1,8 +1,8 @@
 #pragma once
-
+#include <cstdint>
 
 class Player 
 {
-	std::uint8_t health {};
+	int8_t health {};
 
 };
