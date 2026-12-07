@@ -15,7 +15,7 @@
 	- removes and deletes card from deck each time we push one back
 * Interacting:
 *	- Avoid room:
-*		- All cards in room are iterated through and pushedback to 
+*		- All cards in room are iterated through and pushedback 
 *	- function handles logic based on what card type it is
 *		- Monster: Player chooses whether to use weapon or fight with hands
 		(if no weapon, player instantly fights it. if weapon max is less than 
@@ -30,7 +30,7 @@
 	- resolution: Card object is removed from Room and object is destroyed. 
 	
 * Post-interaction:
-*	- after an interaction, refresh the gamestate ie re-ouput the room, 
+*	- after an interaction, refresh the gamestate i.e. re-ouput the room, 
 *	health, weapon value & max, set Potion drank boolean to false,
 	dungeon size (deck size + room size), 
 	rooms remaining (1 + ((dungeon size - 1) / 4)
@@ -44,6 +44,8 @@
 *	
 */ 
 
+
+
 int main()
 {
 	std::vector<Card> deck{};
@@ -56,6 +58,15 @@ int main()
 			<< deck[i].GetRankNumber() << ")" << " of "
 			<< ToString(deck[i].GetSuit()) << std::endl;
 	}
-	
+	std::vector<Card> room{};
+	Room::EnterNewRoom(room, deck);
+	std::cout << "Room:\n";
+	for (int i = 0; i < room.size(); ++i)
+	{
+		std::cout << ToString(room[i].GetRank()) << " of "
+			<< ToString(room[i].GetSuit()) << ", ";
+	}
+	std::cout << "\nDeck size: " << deck.size() << std::endl;
+	std::cout << "Rooms left: " << Room::GetNumRoomsLeft(deck) << std::endl;
 	return 0; 
 }
