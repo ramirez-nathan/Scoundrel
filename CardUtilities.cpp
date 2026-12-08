@@ -39,6 +39,7 @@ void CardUtilities::ShuffleDeck(std::vector<Card>& deck)
 // Front card is starting at index 0
 void CardUtilities::TransferFrontCard(std::vector<Card>& source, std::vector<Card>& destination, bool& success)
 { 
+    success = true;
     if (source.empty())
     {
         std::cout << "Can't transfer a card, source is empty!\n";
