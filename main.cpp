@@ -48,6 +48,7 @@
 
 int main()
 {
+	Player player{}; 
 	std::vector<Card> deck{};
 	CardUtilities::GenerateDeck(deck);
 	CardUtilities::ShuffleDeck(deck);
@@ -58,15 +59,14 @@ int main()
 			<< deck[i].GetRankNumber() << ")" << " of "
 			<< ToString(deck[i].GetSuit()) << std::endl;
 	}
-	std::vector<Card> room{};
-	Room::EnterNewRoom(room, deck);
+	Dungeon dungeon(deck, player);
 	std::cout << "Room:\n";
-	for (int i = 0; i < room.size(); ++i)
+	for (int i = 0; i < dungeon.room.size(); ++i)
 	{
-		std::cout << ToString(room[i].GetRank()) << " of "
-			<< ToString(room[i].GetSuit()) << ", ";
+		std::cout << ToString(dungeon.room[i].GetRank()) << " of "
+			<< ToString(dungeon.room[i].GetSuit()) << ", ";
 	}
 	std::cout << "\nDeck size: " << deck.size() << std::endl;
-	std::cout << "Rooms left: " << Room::GetNumRoomsLeft(deck) << std::endl;
+	std::cout << "Rooms left: " << dungeon.GetNumRoomsLeft() << std::endl;
 	return 0; 
 }
