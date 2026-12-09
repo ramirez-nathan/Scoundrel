@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <algorithm>
 
 class Player 
 {
@@ -28,16 +29,13 @@ public:
 	{
 		health -= damage;
 	}
-	void SetHealth(int newHealth)
+	void AddHealth(int potion)
 	{
-		health = newHealth;
+		const int newHealth = health + potion;
+		health = (newHealth > 20) ? 20 : newHealth;
 	}
-	void SetWeaponDmg(int newWeaponDmg)
+	void AdjustWeaponMax(int monsterHP)
 	{
-		weaponDmg = newWeaponDmg;
-	}
-	void SetWeaponMax(int newWeaponMax)
-	{
-		weaponMax = newWeaponMax;
+		weaponMax = std::max(1, monsterHP - 1);
 	}
 };
