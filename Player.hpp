@@ -5,7 +5,7 @@ class Player
 {
 	int health{ 20 };
 	int weaponDmg{ 0 };
-	int weaponMax{ 14 };
+	int weaponMax{ 0 };
 public:
 	int GetHealth() const
 	{
@@ -19,16 +19,25 @@ public:
 	{
 		return weaponMax;
 	}
-	void SetHealth(int health)
+	void EquipWeapon(const int dmg) 
 	{
-		this->health = health;
+		weaponDmg = dmg;
+		weaponMax = 14;
 	}
-	void SetWeaponDmg(int weaponDmg)
+	void TakeDamage(int damage)
 	{
-		this->weaponDmg = weaponDmg;
+		health -= damage;
 	}
-	void SetWeaponMax(int weaponMax)
+	void SetHealth(int newHealth)
 	{
-		this->weaponMax = weaponMax;
+		health = newHealth;
+	}
+	void SetWeaponDmg(int newWeaponDmg)
+	{
+		weaponDmg = newWeaponDmg;
+	}
+	void SetWeaponMax(int newWeaponMax)
+	{
+		weaponMax = newWeaponMax;
 	}
 };
