@@ -47,13 +47,13 @@
 int main()
 {
 	GameManager GM;
-	std::cout << GM.deck.size() << std::endl;
-	for (std::size_t i{}; i < GM.deck.size(); ++i)
-	{
-		std::cout << ToString(GM.deck[i].GetRank()) << " ("
-			<< GM.deck[i].GetRankNumber() << ")" << " of "
-			<< ToString(GM.deck[i].GetSuit()) << std::endl;
-	}
+	//std::cout << GM.deck.size() << std::endl;
+	//for (std::size_t i{}; i < GM.deck.size(); ++i)
+	//{
+	//	std::cout << ToString(GM.deck[i].GetRank()) << " ("
+	//		<< GM.deck[i].GetRankNumber() << ")" << " of "
+	//		<< ToString(GM.deck[i].GetSuit()) << std::endl;
+	//}
 	GM.DrawRoom();
 	while (GM.player.GetHealth() > 0)
 	{
@@ -65,5 +65,6 @@ int main()
 			std::cout << "Please enter a valid option.\n";
 		}
 	}
+	std::cout << "Game over!";
 	return 0; 
 }
