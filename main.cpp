@@ -44,29 +44,16 @@
 *	
 */ 
 
-
-
 int main()
 {
-	Player player{}; 
-	std::vector<Card> deck{};
-	CardUtilities::GenerateDeck(deck);
-	CardUtilities::ShuffleDeck(deck);
-	std::cout << deck.size() << std::endl;
-	for (int i = 0; i < deck.size(); ++i)
+	GameManager GM;
+	std::cout << GM.deck.size() << std::endl;
+	for (std::size_t i{}; i < GM.deck.size(); ++i)
 	{
-		std::cout << ToString(deck[i].GetRank()) << " (" 
-			<< deck[i].GetRankNumber() << ")" << " of "
-			<< ToString(deck[i].GetSuit()) << std::endl;
+		std::cout << ToString(GM.deck[i].GetRank()) << " ("
+			<< GM.deck[i].GetRankNumber() << ")" << " of "
+			<< ToString(GM.deck[i].GetSuit()) << std::endl;
 	}
-	Dungeon dungeon(deck, player);
-	std::cout << "Room:\n";
-	for (int i = 0; i < dungeon.room.size(); ++i)
-	{
-		std::cout << ToString(dungeon.room[i].GetRank()) << " of "
-			<< ToString(dungeon.room[i].GetSuit()) << ", ";
-	}
-	std::cout << "\nDeck size: " << deck.size() << std::endl;
-	std::cout << "Rooms left: " << dungeon.GetNumRoomsLeft() << std::endl;
+	GM.DrawRoom();
 	return 0; 
 }

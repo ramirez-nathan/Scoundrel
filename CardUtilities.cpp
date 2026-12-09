@@ -11,8 +11,9 @@ void CardUtilities::GenerateDeck(std::vector<Card>& deck)
     {
         for (Rank rank : allRanks())
         {
-            if (rank != Rank::Joker)
+            if (rank != Rank::Joker) 
             {
+                // Red suits cant have face cards
                 if (suit == Suit::Diamonds ||
                     suit == Suit::Hearts)
                 {

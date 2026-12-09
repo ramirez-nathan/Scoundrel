@@ -21,14 +21,14 @@
   <ItemGroup>
     <ClCompile Include="CardUtilities.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Room.cpp" />
+    <ClCompile Include="GameManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Card.hpp" />
     <ClInclude Include="CardUtilities.hpp" />
     <ClInclude Include="Headers.hpp" />
     <ClInclude Include="Player.hpp" />
-    <ClInclude Include="Room.hpp" />
+    <ClInclude Include="GameManager.hpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
