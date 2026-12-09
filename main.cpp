@@ -55,5 +55,15 @@ int main()
 			<< ToString(GM.deck[i].GetSuit()) << std::endl;
 	}
 	GM.DrawRoom();
+	while (GM.player.GetHealth() > 0)
+	{
+		std::string input{ GM.GetInput() };
+		bool success{ true };
+		GM.Interact(input, success);
+		if (success == false)
+		{
+			std::cout << "Please enter a valid option.\n";
+		}
+	}
 	return 0; 
 }

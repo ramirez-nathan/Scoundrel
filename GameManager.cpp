@@ -172,6 +172,30 @@ void GameManager::Interact(std::string& input, bool& success)
 
 void GameManager::MonsterEncounter([[maybe_unused]] Card card)
 {
+    int monsterHealth{ card.GetRankNumber() };
+    if (player.GetWeaponMax() >= card.GetRankNumber())
+    { // if we can attack it
+        std::cout << "Please choose [1] or [2] on how you want to attack:\n"
+            << std::format("[1] Weapon (+{} damage) || [2] Bare Hands (+0 damage)",
+                player.GetWeaponDmg()) << std::endl;
+        std::string input{ GetInput() };
+        if (input == "1")
+        {
+            int difference{ player.GetWeaponDmg() - monsterHealth };
+            player.TakeDamage(difference);
+            return;
+        }
+        else if (input == "2")
+        {
+            player.TakeDamage(monsterHealth);
+        }
+        else return;
+    }
+    else
+    {
+        player.TakeDamage(monsterHealth);
+    }
+    
 }
 
 void GameManager::WeaponEncounter([[maybe_unused]] Card card)
