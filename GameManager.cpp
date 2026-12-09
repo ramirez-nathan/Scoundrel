@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <algorithm>
 
 void GameManager::EnterNewRoom()
 {
@@ -142,32 +143,39 @@ void GameManager::Interact(std::string& input, bool& success)
     {
         AvoidRoom();
         DrawRoom();
+        return;
     }
     else if (input == "1" || input == "2"
         || input == "3" || input == "4")
     {
-        const int index{ std::stoi(input) - 1 };
-        Suit suit{ room[index].GetSuit() };
-        if (suit == Suit::Diamonds)
+        int intInput{ std::stoi(input) };
+        if (intInput <= room.size())
         {
-            WeaponEncounter(room[index]);
+            const int index{ std::stoi(input) - 1 };
+            Suit suit{ room[index].GetSuit() };
+            if (suit == Suit::Diamonds)
+            {
+                WeaponEncounter(room[index]);
+            }
+            else if (suit == Suit::Hearts)
+            {
+                PotionEncounter(room[index]);
+            }
+            else
+            {
+                MonsterEncounter(room[index]);
+            }
+            room.erase(room.begin() + index);
+            if (room.size() == 1)
+            {
+                EnterNewRoom();
+            }
+            DrawRoom();
+            return;
         }
-        else if (suit == Suit::Hearts)
-        {
-            PotionEncounter(room[index]);
-        }
-        else 
-        {
-            MonsterEncounter(room[index]);
-        }
-        room.erase(room.begin() + index);
-        DrawRoom();
     }
-    else
-    {
-        success = false;
-        return;
-    }
+    success = false;
+    return;
 }
 
 void GameManager::MonsterEncounter([[maybe_unused]] Card card)
@@ -181,8 +189,9 @@ void GameManager::MonsterEncounter([[maybe_unused]] Card card)
         std::string input{ GetInput() };
         if (input == "1")
         {
-            int difference{ player.GetWeaponDmg() - monsterHealth };
+            int difference{ std::max(0, monsterHealth - player.GetWeaponDmg()) };
             player.TakeDamage(difference);
+            player.AdjustWeaponMax(monsterHealth);
             return;
         }
         else if (input == "2")
@@ -200,11 +209,12 @@ void GameManager::MonsterEncounter([[maybe_unused]] Card card)
 
 void GameManager::WeaponEncounter([[maybe_unused]] Card card)
 {
-
+    player.EquipWeapon(card.GetRankNumber());
 }
 
 void GameManager::PotionEncounter([[maybe_unused]] Card card)
 {
+    player.AddHealth(card.GetRankNumber());
 }
 
 
